@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Body reset */
+body {
+  @apply font-sans bg-gray-50 min-h-screen flex flex-col items-center justify-center;
+}
+
+/* 3D animated card for the title */
+.title-card {
+  @apply bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-extrabold text-4xl md:text-6xl rounded-3xl p-8 shadow-2xl;
+
+  /* Center text inside */
+  text-align: center;
+
+  /* 3D rotation animation */
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  animation: rotateCard 3s infinite linear;
+}
+
+@keyframes rotateCard {
+  0%   { transform: rotateY(0deg); }
+  25%  { transform: rotateY(10deg); }
+  50%  { transform: rotateY(0deg); }
+  75%  { transform: rotateY(-10deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+/* Form card */
+form {
+  @apply w-full max-w-4xl bg-white p-6 rounded-xl shadow-md;
+}
+
+/* Table styling */
+table {
+  @apply table-auto w-full border border-gray-300 border-collapse rounded-lg;
+}
+
+th, td {
+  @apply px-4 py-2 border border-gray-300;
+}
+
+th {
+  @apply bg-blue-100 font-semibold;
+}
+
+tr:hover {
+  @apply bg-gray-50;
+}
+
+/* Input/Select styling */
+input, select {
+  @apply border border-gray-300 rounded-lg p-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-400 transition;
+}
+
+/* Button styling: centered and larger */
+button.predict-btn {
+  @apply block mx-auto mt-6 text-xl font-bold py-3 px-8 bg-blue-500 hover:bg-blue-600 text-white rounded-lg shadow-md transition duration-300;
+}
+
+/* Result text */
+.result {
+  @apply mt-4 font-bold text-center text-lg transition-colors duration-500;
+}
+
+/* Optional: smooth text */
+* {
+  @apply antialiased;
+}
+/* Result box styling */
+.result {
+  @apply mt-4 text-center font-bold text-xl py-4 px-6 rounded-lg transition-colors duration-500;
+
+  /* Default background and text */
+  @apply bg-gray-100 text-gray-800;
+}
+
+/* If customer will churn */
+.result.churn {
+  @apply bg-orange-400 text-white;
+}
+
+/* If customer will stay */
+.result.stay {
+  @apply bg-green-200 text-green-900;
+}
